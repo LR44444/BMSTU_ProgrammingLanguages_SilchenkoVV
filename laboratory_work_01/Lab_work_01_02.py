@@ -1,18 +1,27 @@
-from math import sqrt
+def function_1(a):
+    skobka = (1 + a + a ** 2) / (2 * a + a ** 2) + 2 \
+             - (1 - a + a ** 2) / (2 * a - a ** 2)
+    return (5 - 2 * a ** 2) / skobka
 
-try:
-    a1, a2 = map(float, input("Введите a1 и a2 через пробел: ").split())
 
-    d = a1**2 - a2**2
+def function_2(a):
+    return (4 - a ** 2) / 2
 
-    if d <= 0:
-        print("Некорректные данные: a1^2 - a2^2 должно быть больше 0")
-    else:
-        z1 = (a1**2 + a2**2 + a1 * a2) / sqrt(d) * (a1 - a2)**2
-        z2 = d / 4
 
-        print("z1 = {:.4f}".format(z1))
-        print("z2 = {:.4f}".format(z2))
+if __name__ == "__main__":
+    try:
+        a = float(input("Введите параметр a: "))
+    except ValueError:
+        print("Некорректный ввод: нужно ввести вещественное число")
+        exit()
 
-except ValueError:
-    print("Некорректный ввод: введите два вещественных числа через пробел")
+    try:
+        z1 = function_1(a)
+    except ZeroDivisionError:
+        print("При a = {0:.2f} выражение z1 не определено".format(a))
+        exit()
+
+    z2 = function_2(a)
+    print("a = {0:.2f}".format(a))
+    print("z1 = {0:.4f}".format(z1))
+    print("z2 = {0:.4f}".format(z2))
