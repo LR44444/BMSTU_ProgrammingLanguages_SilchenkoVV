@@ -1,17 +1,21 @@
-# -*- coding: cp1251 -*-
 try:
-    R = float(input('Введите R='))
-    x = float(input('Введите X='))
-    y = float(input('Введите Y='))
+    R = float(input('Р’РІРµРґРёС‚Рµ R='))
+    x = float(input('Р’РІРµРґРёС‚Рµ X='))
+    y = float(input('Р’РІРµРґРёС‚Рµ Y='))
 except ValueError:
-    print('Некорректный ввод: нужно ввести вещественные числа')
+    print('РќРµРєРѕСЂСЂРµРєС‚РЅС‹Р№ РІРІРѕРґ: РЅСѓР¶РЅРѕ РІРІРµСЃС‚Рё РІРµС‰РµСЃС‚РІРµРЅРЅС‹Рµ С‡РёСЃР»Р°')
     exit()
 
-flag = (x >= 0 and y >= 0 and x <= 2*R and y <= 2*R and x**2 + y**2 >= R**2) or \
+if R <= 0:
+    print('РќРµРєРѕСЂСЂРµРєС‚РЅС‹Рµ РґР°РЅРЅС‹Рµ: R РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ Р±РѕР»СЊС€Рµ 0')
+    exit()
+
+flag = (x >= 0 and y >= 0 and x <= 2*R and y <= 2*R
+        and x**2 + y**2 >= R**2) or \
        (x <= 0 and y <= 0 and x + y >= -2*R)
 
 print("X={0:.2f} Y={1:.2f} R={2:.2f}: ".format(x, y, R), end="")
 if flag:
-    print('Попадает')
+    print('РџРѕРїР°РґР°РµС‚')
 else:
-    print('Не попадает')
+    print('РќРµ РїРѕРїР°РґР°РµС‚')

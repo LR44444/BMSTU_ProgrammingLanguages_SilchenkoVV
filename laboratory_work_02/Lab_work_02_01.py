@@ -13,6 +13,6 @@ elif x < 1:
 elif x < 5:
     y = sqrt(4 - (x - 3)**2)
 else:
-    y = -(x - 5) / 2
+    y = (5 - x) / 2
 
 print("X={0:.2f} Y={1:.2f}".format(x, y))
