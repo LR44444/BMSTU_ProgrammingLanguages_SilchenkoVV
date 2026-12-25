@@ -1,36 +1,39 @@
-from dataclasses import dataclass
+import sys
 
-KW, ID, INT, FLOAT, STR, OP, SEP, EOF = "KW", "ID", "INT", "FLOAT", "STR", "OP", "SEP", "EOF"
+from lexer import Lexer
 
-KEYWORDS = {"если", "иначе", "пока", "возврат", "функция", "истина", "ложь", "программа"}
-
-LETTERS = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
-              "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя_")
-DIGITS = set("0123456789")
-HEX_DIGITS = DIGITS | set("abcdefABCDEF")
-BIN_DIGITS = set("01")
-
-DOUBLE_OPS = {"==", "!=", "<=", ">=", "+=", "-=", "&&", "||", "++"}
-SINGLE_OPS = set("+-*/%=<>!")
-SEPARATORS = set("(){}[],;.:")
-ESCAPES = {"n": "\n", "t": "\t", '"': '"', "\\": "\\"}
-
-
-@dataclass
-class Token:
-    kind: str
-    value: str
-    line: int
-    col: int
+SAMPLE = """программа
+    счётчик_1 : целое = 0;
+    пока (счётчик_1 < 10) {
+        если (счётчик_1 % 2 == 0) {
+            печать("чётное\\n");
+        } иначе {
+            счётчик_1 += 1;
+        }
+    }
+конец
+"""
 
 
-class LexError(Exception):
-    def __init__(self, msg, line, col):
-        super().__init__(msg)
-        self.msg, self.line, self.col = msg, line, col
+def format_table(tokens):
+    rows = [f"{'№':>3}  {'Тип':<6}{'Лексема':<16}{'Строка':>6}{'Столбец':>9}"]
+    for number, token in enumerate(tokens, 1):
+        value = repr(token.value) if token.kind == "STR" else token.value
+        rows.append(f"{number:>3}  {token.kind:<6}{value:<16}{token.line:>6}{token.col:>9}")
+    return "\n".join(rows)
 
-    def where(self):
-        return f"[{self.line}:{self.col}]"
 
-    def __str__(self):
-        return f"LexError {self.where()}: {self.msg}"
+def main():
+    source = SAMPLE
+    if len(sys.argv) > 1:
+        with open(sys.argv[1], encoding="utf-8") as file:
+            source = file.read()
+    tokens, errors = Lexer(source).scan()
+    print(format_table(tokens))
+    for error in errors:
+        print(error)
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
